@@ -354,15 +354,17 @@
     border-bottom:2px solid rgba(0,88,176,.4);padding-bottom:1px;
   }
   .listing .actions a:hover{border-bottom-color:#0058b0}
-  .want-list{margin-top:18px;border-top:1px solid var(--line)}
+  .want-grid{display:grid;gap:12px;margin-top:18px}
   .want{
-    display:flex;align-items:center;justify-content:space-between;gap:18px;
-    padding:18px 4px;border-bottom:1px solid var(--line);
+    display:flex;flex-direction:column;border-radius:20px;padding:20px 22px;
+    background:linear-gradient(135deg,#f2f6ff 0%,#e9f0ff 100%);
+    box-shadow:inset 0 0 0 1px rgba(0,88,176,.08);
   }
-  .want h3{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.015em}
-  .want p{margin:3px 0 0;color:var(--muted);font-size:15px;font-weight:550;line-height:1.5}
+  .want h3{margin:0;font-size:17px;line-height:1.32;font-weight:800;letter-spacing:-.015em}
+  .want p{margin:6px 0 14px;color:#424245;font-size:14.5px;font-weight:550;line-height:1.5}
   .want a{
-    flex:none;display:inline-flex;align-items:center;min-height:44px;
+    margin-top:auto;align-self:flex-start;
+    display:inline-flex;align-items:center;min-height:44px;
     font-size:15px;font-weight:800;color:#0058b0;white-space:nowrap;
     border-bottom:2px solid rgba(0,88,176,.4);padding-bottom:1px;
   }
@@ -450,6 +452,8 @@
     .medallion{grid-template-columns:auto minmax(0,1fr);gap:56px}
     .stats{grid-template-columns:repeat(4,1fr)}
     .listing-grid{grid-template-columns:repeat(2,1fr)}
+    .want-grid{grid-template-columns:repeat(2,1fr)}
+    .want:last-child{grid-column:1 / -1}
     .calc-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
     .video-grid{grid-template-columns:repeat(2,1fr);align-items:start}
     .embed-reel,.embed-post{max-width:none}
@@ -625,7 +629,7 @@
     <p class="section-sub">Deals I&rsquo;m working today — and what my clients are looking for. Have a match? Message me.</p>
   </div>
 
-  <h3 class="subhead">For sale</h3>
+  <h3 class="subhead">Properties &amp; Business for sale</h3>
   <div class="listing-grid">
     <article class="listing reveal">
       <span class="tag">Business · Langley</span>
@@ -670,27 +674,32 @@
   </div>
 
   <h3 class="subhead">Clients looking to buy / lease</h3>
-  <div class="want-list reveal">
-    <div class="want">
-      <div><h3>Warehouse to lease — Delta / Surrey</h3><p>Min 5,000 sq ft, 24 ft height, for palletized dry foods.</p></div>
+  <div class="want-grid reveal">
+    <article class="want">
+      <h3>Warehouse to lease — Delta / Surrey</h3>
+      <p>Min 5,000 sq ft, 24 ft height, for palletized dry foods.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%20a%20warehouse%20to%20lease%20in%20Delta%2FSurrey.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </div>
-    <div class="want">
-      <div><h3>Retail / office 1,500–2,000 sq ft — Brookswood, Langley</h3><p>For an education institution. Near Starbucks / lawyer offices preferred, ground floor preferred.</p></div>
+    </article>
+    <article class="want">
+      <h3>Retail / office 1,500–2,000 sq ft — Brookswood, Langley</h3>
+      <p>For an education institution. Near Starbucks / lawyer offices preferred, ground floor preferred.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%201%2C500%E2%80%932%2C000%20sq%20ft%20retail%2Foffice%20space%20in%20Brookswood%2C%20Langley.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </div>
-    <div class="want">
-      <div><h3>South Indian restaurant — near Scott Road</h3><p>15–20 seats, $250–300K budget.</p></div>
+    </article>
+    <article class="want">
+      <h3>South Indian restaurant — near Scott Road</h3>
+      <p>15–20 seats, $250–300K budget.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%20a%20South%20Indian%20restaurant%20near%20Scott%20Road.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </div>
-    <div class="want">
-      <div><h3>Old age / retirement homes — anywhere in BC</h3><p>Flexible budget.</p></div>
+    </article>
+    <article class="want">
+      <h3>Old age / retirement homes — anywhere in BC</h3>
+      <p>Flexible budget.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%20old%20age%20%2F%20retirement%20homes%20in%20BC.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </div>
-    <div class="want">
-      <div><h3>Business assets</h3><p>Healthcare, education, logistics, manufacturing, waste management, demolition.</p></div>
+    </article>
+    <article class="want">
+      <h3>Business assets</h3>
+      <p>Healthcare, education, logistics, manufacturing, waste management, demolition.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20business%20assets%20your%20clients%20are%20looking%20for.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </div>
+    </article>
   </div>
   <p class="fine-note">Listings &amp; wants change — message Charles to confirm availability.</p>
 </section>
