@@ -31,7 +31,7 @@
     --bottompad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{
     margin:0;background:var(--bg);color:var(--ink);
     font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -41,6 +41,40 @@
   button{font:inherit;cursor:pointer}
   ::selection{background:var(--blue);color:#fff}
   .wrap{max-width:1080px;margin:0 auto;padding-inline:24px}
+
+  /* ---------- Sticky top tab bar: Clients / Listings / Join / Book ----------
+     Sits in normal flow above the logo, so it covers nothing at rest;
+     sticks to the top while scrolling. Height is 68px + safe-area. */
+  .topnav{
+    position:sticky;top:0;z-index:60;
+    padding:8px 16px;
+    padding-top:calc(8px + env(safe-area-inset-top,0px));
+    background:rgba(251,251,253,.82);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+    box-shadow:inset 0 -1px 0 rgba(29,29,31,.08);
+  }
+  .topnav-tabs{
+    display:flex;gap:4px;width:min(560px,100%);margin:0 auto;padding:4px;
+    border-radius:999px;background:rgba(29,29,31,.06);
+    box-shadow:inset 0 0 0 1px rgba(29,29,31,.05);
+  }
+  .topnav-tabs a{
+    flex:1 1 0;min-width:0;min-height:44px;padding:10px 6px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:800;letter-spacing:-.01em;color:#424245;
+    white-space:nowrap;transition:background .18s,color .18s;
+  }
+  .topnav-tabs a:hover{color:var(--ink);background:rgba(255,255,255,.75)}
+  .topnav-tabs a:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+  .topnav-tabs a[aria-current="page"]{
+    background:var(--blue);color:#fff;
+    box-shadow:0 6px 16px rgba(0,113,227,.28);
+  }
+  .topnav-tabs a[aria-current="page"]:hover{background:var(--blue-dark)}
+  @media (max-width:430px){
+    .topnav{padding-inline:12px}
+    .topnav-tabs a{font-size:14.5px;padding-inline:4px}
+  }
 
   /* ---------- Logo lockup: full transparent logo + caps tagline, single line ---------- */
   .brand{display:flex;align-items:center;gap:18px}
@@ -150,9 +184,10 @@
     box-shadow:0 -10px 36px rgba(29,29,31,.10),0 24px 48px rgba(29,29,31,.10);
     transform-origin:center top;will-change:transform,filter;
   }
-  .stack-card:nth-child(1){top:16px}
-  .stack-card:nth-child(2){top:30px}
-  .stack-card:nth-child(3){top:44px}
+  /* Offsets clear the 68px sticky top tab bar (+ safe-area) */
+  .stack-card:nth-child(1){top:calc(84px + env(safe-area-inset-top,0px))}
+  .stack-card:nth-child(2){top:calc(98px + env(safe-area-inset-top,0px))}
+  .stack-card:nth-child(3){top:calc(112px + env(safe-area-inset-top,0px))}
   .card-buy{background:linear-gradient(135deg,#e9f2ff 0%,#d6e7ff 100%);color:var(--ink)}
   .card-sell{background:linear-gradient(135deg,#eef5ec 0%,#d9ead9 100%);color:var(--ink)}
   .card-biz{background:linear-gradient(135deg,#faf3e7 0%,#f2e2cb 100%);color:var(--ink)}
@@ -517,6 +552,16 @@
 </style>
 </head>
 <body>
+
+<!-- ============ STICKY TOP TABS ============ -->
+<nav class="topnav" aria-label="Charles Sebastian pages">
+  <div class="topnav-tabs">
+    <a href="https://charlessebastian.ca/clients" aria-current="page">Clients</a>
+    <a href="https://charlessebastian.ca/listings">Listings</a>
+    <a href="https://join.charlessebastian.ca">Join</a>
+    <a href="https://cal.com/theyesrealtor/30min" data-cal-link="theyesrealtor/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}' target="_blank" rel="noopener">Book</a>
+  </div>
+</nav>
 
 <!-- ============ TOP ROW + HERO (vivid gradient band) ============ -->
 <div class="hero-band">
