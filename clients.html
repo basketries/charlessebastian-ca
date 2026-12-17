@@ -370,6 +370,25 @@
   }
   .want a:hover{border-bottom-color:#0058b0}
   .fine-note{margin:20px 0 0;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .view-all-card{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
+    margin-top:18px;border-radius:24px;padding:30px 28px;
+    background:linear-gradient(135deg,#1d1d1f 0%,#26262a 100%);color:#f5f5f7;
+    box-shadow:0 20px 42px rgba(29,29,31,.16),inset 0 0 0 1px rgba(255,255,255,.08);
+    transition:transform .18s,box-shadow .18s;
+  }
+  .view-all-card:hover{transform:translateY(-2px);box-shadow:0 24px 48px rgba(29,29,31,.20),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .view-all-card:active{transform:scale(.99)}
+  .view-all-card .va-counts{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#2997ff}
+  .view-all-card .va-title{display:block;margin-top:8px;font-size:clamp(23px,5vw,30px);line-height:1.15;font-weight:800;letter-spacing:-.025em}
+  .view-all-card .va-sub{display:block;margin-top:8px;font-size:15.5px;font-weight:550;color:rgba(245,245,247,.78)}
+  .view-all-card .va-cta{
+    display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:13px 24px;border-radius:999px;
+    background:var(--blue);color:#fff;font-size:16px;font-weight:700;white-space:nowrap;
+    box-shadow:0 10px 24px rgba(0,113,227,.35);
+  }
+  .view-all-card .va-cta .arrow{transition:transform .18s}
+  .view-all-card:hover .va-cta .arrow{transform:translateX(4px)}
 
   /* ---------- Valuation + mortgage calculator ---------- */
   .calc-grid{display:grid;gap:16px;margin-top:40px}
@@ -453,7 +472,6 @@
     .stats{grid-template-columns:repeat(4,1fr)}
     .listing-grid{grid-template-columns:repeat(2,1fr)}
     .want-grid{grid-template-columns:repeat(2,1fr)}
-    .want:last-child{grid-column:1 / -1}
     .calc-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
     .video-grid{grid-template-columns:repeat(2,1fr);align-items:start}
     .embed-reel,.embed-post{max-width:none}
@@ -625,9 +643,8 @@
 <section class="section wrap">
   <div class="reveal">
     <p class="label">On the market now</p>
-    <h2>Listings &amp; client wants.</h2>
-    <p class="section-sub">Deals I&rsquo;m working today — and what my clients are looking for. Have a match? Message me.</p>
-    <p style="margin:24px 0 0"><a class="btn btn-book" href="https://charlessebastian.ca/listings">Open &amp; share listings page →</a></p>
+    <h2>Featured Listings &amp; Active Requirements.</h2>
+    <p class="section-sub">A featured selection — deals I&rsquo;m working today, and what my clients are looking for. Have a match? Message me.</p>
   </div>
 
   <h3 class="subhead">Properties &amp; Business for sale</h3>
@@ -652,26 +669,7 @@
       </div>
     </article>
 
-    <article class="listing reveal">
-      <span class="tag">Home · Chilliwack</span>
-      <p class="price">Ask Charles</p>
-      <h3>Detached Rancher, Gore Ave</h3>
-      <p class="details">Off-market exclusive. 3 bed / 2 bath, ~1,090 sq ft on a ~6,340 sq ft lot. Detached garage, lane access.</p>
-      <div class="actions">
-        <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%27m%20interested%20in%20the%20off-market%20rancher%20on%20Gore%20Ave%2C%20Chilliwack.%20Can%20you%20send%20details%3F" target="_blank" rel="noopener">Ask on WhatsApp →</a>
-      </div>
-    </article>
 
-    <article class="listing reveal">
-      <span class="tag">Home · South Surrey</span>
-      <p class="price">$999,999</p>
-      <h3>4-3495 147A Street, Surrey</h3>
-      <p class="details">4 bed + den, 4 bath, 2,744 sq ft. MLS® R3134894.</p>
-      <div class="actions">
-        <a href="https://www.rew.ca/properties/4-3495-147a-street-surrey-bc" target="_blank" rel="noopener">View listing →</a>
-        <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%27m%20interested%20in%20the%20South%20Surrey%20home%20at%204-3495%20147A%20Street%20(%24999%2C999).%20Can%20we%20talk%3F" target="_blank" rel="noopener">Ask on WhatsApp →</a>
-      </div>
-    </article>
   </div>
 
   <h3 class="subhead">Clients looking to buy / lease</h3>
@@ -686,23 +684,16 @@
       <p>For an education institution. Near Starbucks / lawyer offices preferred, ground floor preferred.</p>
       <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%201%2C500%E2%80%932%2C000%20sq%20ft%20retail%2Foffice%20space%20in%20Brookswood%2C%20Langley.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
     </article>
-    <article class="want">
-      <h3>South Indian restaurant — near Scott Road</h3>
-      <p>15–20 seats, $250–300K budget.</p>
-      <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%20a%20South%20Indian%20restaurant%20near%20Scott%20Road.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </article>
-    <article class="want">
-      <h3>Old age / retirement homes — anywhere in BC</h3>
-      <p>Flexible budget.</p>
-      <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20a%20match%20for%20your%20client%20looking%20for%20old%20age%20%2F%20retirement%20homes%20in%20BC.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </article>
-    <article class="want">
-      <h3>Business assets</h3>
-      <p>Healthcare, education, logistics, manufacturing, waste management, demolition.</p>
-      <a href="https://wa.me/12369000800?text=Hi%20Charles%2C%20I%20may%20have%20business%20assets%20your%20clients%20are%20looking%20for.%20Can%20we%20talk%3F" target="_blank" rel="noopener">I have a match →</a>
-    </article>
   </div>
-  <p class="fine-note">Listings &amp; wants change — message Charles to confirm availability.</p>
+  <a class="view-all-card reveal" href="https://charlessebastian.ca/listings" target="_blank" rel="noopener" aria-label="View all listings and client requirements with full details — opens the listings page in a new tab">
+    <span>
+      <span class="va-counts">+2 more listings · +3 more requirements</span>
+      <span class="va-title">View all with full details</span>
+      <span class="va-sub">Every property &amp; business for sale, and everything my clients are asking for — on one shareable page.</span>
+    </span>
+    <span class="va-cta">Open listings page <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
+  <p class="fine-note">Listings &amp; requirements change — message Charles to confirm availability.</p>
 </section>
 
 <!-- ============ VALUATION + MORTGAGE CALCULATOR ============ -->
