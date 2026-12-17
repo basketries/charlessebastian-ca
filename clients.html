@@ -544,6 +544,77 @@
       font-size:clamp(10.5px,3.05vw,14.5px);
     }
   }
+  /* ---------- Finale layout: stretched to fill the box ----------
+     Smaller, tighter type; content spread across the full width —
+     balanced columns on desktop, centered full-width rows on mobile —
+     so nothing clusters on the left with an empty right side. */
+  .finale{
+    padding:clamp(32px,6vw,48px);
+    box-shadow:0 24px 48px rgba(29,29,31,.14),inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .finale .brand img{height:92px}
+  .finale .brand-tagline{font-size:12.5px;letter-spacing:.04em}
+  .finale h2{font-size:clamp(30px,4.5vw,40px);line-height:1.12}
+  .finale .lede{font-size:16px;line-height:1.55;max-width:none}
+  .finale .ctas .btn{flex:1 1 160px;min-height:48px;padding:11px 20px;font-size:15px}
+  .finale .contact-line{font-size:14px;line-height:1.9}
+  .finale .realtor-link{font-size:14.5px;min-height:44px}
+  .finale .fine{max-width:none;font-size:11.5px;line-height:1.6}
+
+  @media (min-width:820px){
+    .finale{
+      display:grid;align-items:center;column-gap:56px;
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+      grid-template-areas:
+        "brand brokerage"
+        "title ctas"
+        "lede ctas"
+        "contact realtor"
+        "fine fine";
+    }
+    .finale .brand{grid-area:brand}
+    .finale .brokerage-row{
+      grid-area:brokerage;justify-self:end;margin:0;padding:0;border-top:0;
+    }
+    .finale .brokerage-row img{height:34px}
+    .finale h2{grid-area:title;margin-top:36px}
+    .finale .lede{grid-area:lede;margin-top:10px}
+    .finale .ctas{grid-area:ctas;align-self:start;margin-top:36px}
+    .finale .contact-line{grid-area:contact;margin-top:32px}
+    .finale .realtor-link{
+      grid-area:realtor;justify-self:end;align-self:center;
+      margin-top:32px;text-align:right;
+    }
+    .finale .fine{
+      grid-area:fine;margin-top:30px;padding-top:20px;
+      border-top:1px solid rgba(255,255,255,.14);
+    }
+  }
+  @media (max-width:819px){
+    .finale{text-align:center}
+    .finale .brand{justify-content:center;align-items:center}
+    .finale .brokerage-row{justify-content:center;margin-top:24px;padding-top:20px}
+    .finale .brokerage-row img{height:30px}
+    .finale h2{margin-top:28px}
+    .finale .lede{max-width:440px;margin-inline:auto}
+    .finale .ctas{margin-top:26px}
+    .finale .contact-line{margin-top:28px;overflow-wrap:anywhere}
+    .finale .realtor-link{justify-content:center;margin-top:18px}
+    .finale .fine{margin-top:28px;text-wrap:balance}
+  }
+  @media (max-width:640px){
+    .finale{padding:32px 22px}
+    .finale .brand img{height:84px}
+    .finale .brand-tagline{font-size:clamp(10px,2.9vw,13px)}
+    .finale h2{font-size:clamp(30px,8vw,38px)}
+    .finale .lede{font-size:15.5px}
+    .finale .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .finale .ctas .btn{width:100%;padding-inline:12px}
+    .finale .ctas .btn:first-child{grid-column:1/-1}
+    .finale .contact-line{font-size:13.5px}
+    .finale .realtor-link{font-size:14px}
+    .finale .fine{font-size:11px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
