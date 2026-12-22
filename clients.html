@@ -504,6 +504,34 @@
   .video-card figcaption{margin-top:14px;font-size:15.5px;font-weight:700;color:#424245}
   .video-card figcaption a{color:#0058b0;font-weight:800;border-bottom:2px solid rgba(0,88,176,.4)}
   .video-more{margin-top:34px}
+
+  /* ---------- Recent on Instagram: official embeds in frosted frames ---------- */
+  .ig-section{width:min(1180px,100%);margin-inline:auto;padding-inline:24px}
+  .ig-grid{display:grid;gap:22px;margin-top:40px;align-items:start}
+  .ig-card{
+    margin:0;padding:12px 12px 16px;border-radius:24px;
+    background:rgba(255,255,255,.66);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+    box-shadow:0 16px 36px rgba(29,29,31,.08),inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 1.5px rgba(29,29,31,.05);
+  }
+  .ig-embed{min-height:420px;display:flex;align-items:flex-start;justify-content:center}
+  .ig-embed .instagram-media{
+    width:100%!important;min-width:0!important;max-width:440px!important;
+    margin:0 auto!important;border-radius:16px!important;
+  }
+  .ig-fallback{
+    display:flex;align-items:center;justify-content:center;min-height:420px;width:100%;
+    padding:24px;text-align:center;font-weight:800;color:#0058b0;
+  }
+  .ig-card figcaption{margin:14px 6px 0;font-size:15.5px;font-weight:700;color:#424245}
+  .ig-card figcaption a{color:#0058b0;font-weight:800;border-bottom:2px solid rgba(0,88,176,.4);white-space:nowrap}
+  @media (min-width:820px){
+    .ig-section{padding-inline:32px}
+    .ig-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  }
+  @media (max-width:819px){
+    .ig-card{width:min(464px,100%);margin-inline:auto}
+  }
   .btn-install svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .qr-actions{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -936,6 +964,42 @@
     <a class="btn btn-outline" href="https://instagram.com/theyesrealtor" target="_blank" rel="noopener">More videos @theyesrealtor</a>
   </div>
 </section>
+
+<!-- ============ RECENT ON INSTAGRAM ============ -->
+<section class="section ig-section" aria-labelledby="ig-heading">
+  <div class="reveal">
+    <p class="label">Instagram</p>
+    <h2 id="ig-heading">Recent on Instagram.</h2>
+    <p class="section-sub">Sold, bought, and on the market — the latest from @theyesrealtor.</p>
+  </div>
+  <div class="ig-grid">
+    <figure class="ig-card reveal">
+      <div class="ig-embed">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhQ-8oKyWgE/" data-instgrm-version="14">
+          <a class="ig-fallback" href="https://www.instagram.com/p/DhQ-8oKyWgE/" target="_blank" rel="noopener">Successfully Sold — Damaskino Shawarma, Vancouver. View this post on Instagram</a>
+        </blockquote>
+      </div>
+      <figcaption>Successfully Sold — Damaskino Shawarma, Vancouver · <a href="https://www.instagram.com/p/DhQ-8oKyWgE/" target="_blank" rel="noopener">View post</a></figcaption>
+    </figure>
+    <figure class="ig-card reveal">
+      <div class="ig-embed">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgD-j3aF93G/" data-instgrm-version="14">
+          <a class="ig-fallback" href="https://www.instagram.com/p/DgD-j3aF93G/" target="_blank" rel="noopener">Burnaby 42nd-floor condo — congratulations to my buyer. View this post on Instagram</a>
+        </blockquote>
+      </div>
+      <figcaption>Burnaby 42nd-floor condo — congratulations to my buyer · <a href="https://www.instagram.com/p/DgD-j3aF93G/" target="_blank" rel="noopener">View post</a></figcaption>
+    </figure>
+    <figure class="ig-card reveal">
+      <div class="ig-embed">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfYGe84DIJF/" data-instgrm-version="14">
+          <a class="ig-fallback" href="https://www.instagram.com/p/DfYGe84DIJF/" target="_blank" rel="noopener">South Surrey home, $999,999. View this post on Instagram</a>
+        </blockquote>
+      </div>
+      <figcaption>South Surrey home — $999,999 · <a href="https://www.instagram.com/p/DfYGe84DIJF/" target="_blank" rel="noopener">View post</a></figcaption>
+    </figure>
+  </div>
+</section>
+<script async src="https://www.instagram.com/embed.js"></script>
 
 <!-- ============ MEDALLION ============ -->
 <section class="section wrap">
