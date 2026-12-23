@@ -491,19 +491,24 @@
   .calc-lines li strong{color:var(--ink);font-weight:800;white-space:nowrap}
   .calc-note{margin:16px 0 0;font-size:13px;line-height:1.6;font-weight:550;color:var(--muted)}
 
-  /* ---------- Watch: Instagram embeds ---------- */
-  .video-grid{display:grid;gap:28px;margin-top:40px}
-  .video-card{margin:0}
+  /* ---------- Watch: YouTube talking videos ---------- */
+  .video-sub a{color:#0058b0;font-weight:800;border-bottom:2px solid rgba(0,88,176,.4);white-space:nowrap}
+  .video-grid{display:grid;gap:22px;margin-top:40px;max-width:860px;margin-inline:auto;align-items:start;justify-items:center}
+  .video-card{
+    margin:0;width:min(424px,100%);padding:12px 12px 16px;border-radius:24px;
+    background:rgba(255,255,255,.66);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+    box-shadow:0 16px 36px rgba(29,29,31,.08),inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 1.5px rgba(29,29,31,.05);
+  }
   .embed-box{
-    position:relative;border-radius:24px;overflow:hidden;background:#e9e9ee;
+    position:relative;border-radius:16px;overflow:hidden;background:#111;
     box-shadow:0 16px 36px rgba(29,29,31,.10),inset 0 0 0 1px rgba(29,29,31,.06);
   }
-  .embed-reel{aspect-ratio:9/14;max-width:400px}
-  .embed-post{aspect-ratio:4/5;max-width:440px}
+  .embed-short{aspect-ratio:9/16;max-width:360px;margin-inline:auto}
   .embed-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-  .video-card figcaption{margin-top:14px;font-size:15.5px;font-weight:700;color:#424245}
-  .video-card figcaption a{color:#0058b0;font-weight:800;border-bottom:2px solid rgba(0,88,176,.4)}
-  .video-more{margin-top:34px}
+  .video-card figcaption{margin:14px 6px 0;font-size:15.5px;font-weight:700;color:#424245}
+  .video-card figcaption a{color:#0058b0;font-weight:800;border-bottom:2px solid rgba(0,88,176,.4);white-space:nowrap}
+  .video-more{margin-top:34px;max-width:860px;margin-inline:auto}
 
   /* ---------- Recent on Instagram: official embeds in frosted frames ---------- */
   .ig-section{width:min(1180px,100%);margin-inline:auto;padding-inline:24px}
@@ -562,7 +567,6 @@
     .want-grid{grid-template-columns:repeat(2,1fr)}
     .calc-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
     .video-grid{grid-template-columns:repeat(2,1fr);align-items:start}
-    .embed-reel,.embed-post{max-width:none}
     .stack-card{
       min-height:72svh;display:grid;align-items:stretch;
       grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
@@ -944,24 +948,24 @@
   <div class="reveal">
     <p class="label">Watch</p>
     <h2>See it on video.</h2>
-    <p class="section-sub">Listings, moves, and market moments from my Instagram.</p>
+    <p class="section-sub video-sub">Charles talking market updates on YouTube — <a href="https://www.youtube.com/@theyesrealtor" target="_blank" rel="noopener">@theyesrealtor</a></p>
   </div>
   <div class="video-grid">
     <figure class="video-card reveal">
-      <div class="embed-box embed-reel">
-        <iframe src="https://www.instagram.com/reel/Db6fMoNSfrO/embed/" title="South Surrey home video on Instagram" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+      <div class="embed-box embed-short">
+        <iframe src="https://www.youtube-nocookie.com/embed/71kE50zwxeQ" title="Mortgage stress test: You're qualifying at a rate nobody charges you — Charles Sebastian on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <figcaption>South Surrey home — <a href="https://www.instagram.com/reel/Db6fMoNSfrO/" target="_blank" rel="noopener">watch on Instagram</a></figcaption>
+      <figcaption>Mortgage stress test: &ldquo;You&rsquo;re qualifying at a rate nobody charges you&rdquo; · <a href="https://www.youtube.com/shorts/71kE50zwxeQ" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
     <figure class="video-card reveal">
-      <div class="embed-box embed-post">
-        <iframe src="https://www.instagram.com/p/DZ5zStwn_mq/embed/" title="I've made the move announcement on Instagram" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+      <div class="embed-box embed-short">
+        <iframe src="https://www.youtube-nocookie.com/embed/EOd6WSJQrG0" title="Bank of Canada rate update — Charles Sebastian on YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
-      <figcaption>I&rsquo;ve made the move — <a href="https://www.instagram.com/p/DZ5zStwn_mq/" target="_blank" rel="noopener">view on Instagram</a></figcaption>
+      <figcaption>Bank of Canada rate update · <a href="https://www.youtube.com/watch?v=EOd6WSJQrG0" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
   </div>
   <div class="video-more reveal">
-    <a class="btn btn-outline" href="https://instagram.com/theyesrealtor" target="_blank" rel="noopener">More videos @theyesrealtor</a>
+    <a class="btn btn-outline" href="https://www.youtube.com/@theyesrealtor" target="_blank" rel="noopener">More videos on YouTube @theyesrealtor</a>
   </div>
 </section>
 
